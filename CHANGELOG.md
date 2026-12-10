@@ -6,6 +6,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed
+
+- RBA table D9 (Rural Debt by Lender) is no longer in the catalogue. The RBA discontinued it in
+  November 2026 because the underlying data collection ceased, and withdrew the CSV this server
+  read. Searches for "rural debt", "agricultural credit" and "farm debt" now find D14.1, which
+  the RBA names as the continuing source: it publishes monthly lending to agriculture, forestry
+  and fishing by business size.
+
 ## [1.22.1] - 2026-11-21
 
 ### Added
