@@ -72,3 +72,17 @@ def test_list_catalogue_surfaces_ceased_retail_trade_on_request() -> None:
 
     assert "RT" not in default_ids
     assert "RT" in ceased_ids
+
+
+def test_rural_credit_queries_find_d14_1_now_that_d9_is_discontinued() -> None:
+    # The RBA discontinued D9 (Rural Debt by Lender) in November 2026 and withdrew its
+    # CSV. Its notice names D14.1, which carries the agriculture lending series, as the
+    # continuing source.
+    from ausecon_mcp.catalogue.rba import RBA_CATALOGUE
+
+    assert "d9" not in RBA_CATALOGUE
+    for query in ("rural debt", "agricultural credit", "farm debt"):
+        results = search_catalogue(query, source="rba")
+
+        assert results, query
+        assert results[0]["id"] == "d14.1", query

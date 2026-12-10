@@ -288,7 +288,8 @@ def test_parse_rba_csv_never_reads_a_two_digit_year_as_the_future() -> None:
 
 
 def test_parse_rba_csv_reads_excel_serial_dates() -> None:
-    # D9 writes its dates as Excel serial day numbers.
+    # D9 wrote its dates as Excel serial day numbers. The RBA discontinued the table in
+    # November 2026; the parser keeps the support for any table that does the same.
     parsed = parse_rba_csv(
         "D9 RURAL DEBT BY LENDER\n"
         "Title,Rural debt by; All banks\n"
