@@ -825,36 +825,9 @@ _RAW_RBA_CATALOGUE = {
             "upstream_title": "Bank Lending Classified by Sector",
         },
     },
-    "d9": {
-        "id": "d9",
-        "source": "rba",
-        "name": "Rural Debt by Lender",
-        "description": (
-            "Quarterly outstanding rural debt by lender type (banks vs. pastoral "
-            "finance companies). Niche but the only published breakdown of "
-            "Australian agricultural-sector credit."
-        ),
-        "frequency": "Quarterly",
-        "category": "money_credit",
-        "aliases": [
-            "rural debt",
-            "agricultural credit",
-            "farm debt",
-        ],
-        "tags": [
-            "rural",
-            "agriculture",
-            "credit",
-        ],
-        "frequencies": ["Q"],
-        "geographies": ["national"],
-        "variants": [],
-        "audit": {
-            "last_audited": "2026-04-18",
-            "upstream_url": "https://www.rba.gov.au/statistics/tables/csv/d9-data.csv",
-            "upstream_title": "Rural Debt by Lender",
-        },
-    },
+    # D9 (Rural Debt by Lender) was discontinued by the RBA in November 2026: the data
+    # collection ceased and the CSV was withdrawn. D14.1 carries the continuing
+    # agriculture lending series and holds the rural-credit aliases.
     "d10": {
         "id": "d10",
         "source": "rba",
@@ -928,7 +901,10 @@ _RAW_RBA_CATALOGUE = {
         "name": "Lending to Business - Business Finance Outstanding by Business Size and Industry",
         "description": (
             "Outstanding business finance by borrower size and industry. Provides "
-            "industry detail for business-credit analysis."
+            "industry detail for business-credit analysis, including lending to "
+            "agriculture, forestry and fishing: the continuing source for rural "
+            "credit since the RBA discontinued table D9 (Rural Debt by Lender) in "
+            "November 2026."
         ),
         "frequency": "Monthly",
         "category": "money_credit",
@@ -936,18 +912,23 @@ _RAW_RBA_CATALOGUE = {
             "business finance by industry",
             "business lending by industry",
             "business finance outstanding by size and industry",
+            "rural debt",
+            "agricultural credit",
+            "farm debt",
         ],
         "tags": [
             "business credit",
             "industry lending",
             "sme lending",
+            "rural",
+            "agriculture",
         ],
         "frequencies": ["M"],
         "geographies": ["national"],
         "csv_path": "d14.1-data.csv",
         "variants": [],
         "audit": {
-            "last_audited": "2026-05-18",
+            "last_audited": "2026-12-11",
             "upstream_url": "https://www.rba.gov.au/statistics/tables/csv/d14.1-data.csv",
             "upstream_title": (
                 "Lending to Business – Business Finance Outstanding by Business Size and Industry"
