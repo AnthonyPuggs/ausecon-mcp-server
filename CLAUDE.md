@@ -53,10 +53,27 @@ filters.py         → Post-fetch filtering (series_ids, date bounds, last_n); s
                      observations chronologically
 bounds.py          → Analyst-friendly date bounds → source-native period normalisation
 validation.py      → Tool input validation helpers
+identity.py        → Geography alias normalisation (e.g. "New South Wales" → nsw) used by
+                     the concept resolver
 derived.py         → Transparent derived indicators (real rates, growth rates, yield slope)
 convenience.py     → describe_dataset and latest/top observation selection metadata
+combine.py         → Merges multi-concept get_economic_series payloads (max 8 concepts) into
+                     one response: metadata.source = "multiple", per-concept provenance
+                     under metadata.components
+response_limits.py → Response caps applied at the MCP tool boundary only (200 series, about
+                     5,000 observations); derived and latest/top logic sees complete data
 releases.py        → Release calendar events
 governance/        → APRA URL governance and audit checks
+contracts.py       → Loads schemas/response.schema.json as the retrieval tools' output schema
+ui.py              → MCP Apps inline chart: ui:// resource serving static/series_chart.html
+                     plus chart-note middleware; charts at most 8 series
+prompts.py         → MCP prompt templates (macro_snapshot, yield_curve_snapshot, ...)
+resources.py       → ausecon:// resources: catalogue index, concepts, and per-dataset
+                     entries for ABS, RBA, and APRA
+errors.py          → AuseconError hierarchy: validation, response-too-large, upstream,
+                     not-found, parse
+logging.py         → JSON logs to stderr under the ausecon_mcp namespace; level set by
+                     AUSECON_LOG_LEVEL
 models.py          → SeriesDescriptor and Observation dataclasses; shared to_dict() helpers
 cache.py           → Dual-layer TTLCache (memory + on-disk JSON cache)
 ```
